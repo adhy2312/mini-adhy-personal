@@ -1,11 +1,16 @@
 import { createClient } from '@sanity/client';
 
+const token = process.env.SANITY_WRITE_TOKEN;
+if (!token || !token.trim()) {
+  throw new Error('SANITY_WRITE_TOKEN environment variable is required.');
+}
+
 const client = createClient({
   projectId: 'uefti8ya',
   dataset: 'production',
   useCdn: false,
   apiVersion: '2023-01-01',
-  token: 'sksn9zlcxK3SKVWs1a2AXPsuoDEHqasqoT0rkOh4YBQEb7GphUSNnV6LaJasZK47zP3fgoMqThd0PVervfXshtOOpqxfYkhf9CujwDY7wzg8IKq7o3sLWF9WAKyvkpqBELssKNvNEkulCnGschEmJK7OU84rzA3OKQPEMqyt4BpdOOm11jj2'
+  token: token
 });
 
 async function seed() {

@@ -1,9 +1,14 @@
 const { createClient } = require('@sanity/client');
 
+const token = process.env.SANITY_WRITE_TOKEN;
+if (!token || !token.trim()) {
+  throw new Error('SANITY_WRITE_TOKEN environment variable is required.');
+}
+
 const client = createClient({
   projectId: 'uefti8ya',
   dataset: 'production',
-  token: 'skjyXGH42EaLtRLXUXoIwkwxeauz8ylhhkGrjjmk5fOVibIYEsuTC4iy9VtWbF4ctX7GUfIBmGPPLW9mf0WezTwMe80VVD2Q55Yt3MAfNW5f4Q8OaF0F3kBV9Te7fSy25Xv3kZcL7eLFdTjEDHU8jjgnsf9kX0tMDvzpK2VZum8as7F6tXcl',
+  token: token,
   useCdn: false,
   apiVersion: '2023-01-01',
 });
